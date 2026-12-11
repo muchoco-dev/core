@@ -18,11 +18,14 @@ class Mutable extends BaseCollection
      * @param  null|Closure  $callback
      * @return $this
      */
-    public function push($element, Closure $callback = null): self
+    public function push(...$values): self
     {
+        $element = array_shift($values);
+        $callback = $values[0] ?? null;
+
         $element = $this->createElement($element);
 
-        if ($callback) {
+        if ($callback instanceof Closure) {
             $callback($element);
         }
 
