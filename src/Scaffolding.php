@@ -194,13 +194,14 @@ class Scaffolding implements Module, AutoTranslatable
      */
     public function model()
     {
-        static $model = null;
+        // PHP 8.1 shares static variables with inherited methods, so keep one model per module class.
+        static $models = [];
 
-        if (null === $model && ($class = $this->getModelClass())) {
-            $model = new $class();
+        if (!isset($models[static::class]) && ($class = $this->getModelClass())) {
+            $models[static::class] = new $class();
         }
 
-        return $model;
+        return $models[static::class] ?? null;
     }
 
     /**
