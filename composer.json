@@ -19,7 +19,7 @@
         "terranet/presentable": "^1.0",
         "terranet/translatable": "^1.2",
         "terranet/localizer": "^1.0",
-        "zendframework/zend-code": "2.*|3.*",
+        "laminas/laminas-code": "^4.5",
         "diglactic/laravel-breadcrumbs": "^6.1",
         "spatie/once": "^2.0"
     },
