@@ -20,7 +20,7 @@
         "terranet/translatable": "^1.2",
         "terranet/localizer": "^1.0",
         "laminas/laminas-code": "^4.5",
-        "diglactic/laravel-breadcrumbs": "^6.1",
+        "diglactic/laravel-breadcrumbs": "^7.1",
         "spatie/once": "^2.0"
     },
     "require-dev": {

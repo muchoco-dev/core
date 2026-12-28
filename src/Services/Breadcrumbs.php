@@ -2,8 +2,8 @@
 
 namespace Terranet\Administrator\Services;
 
-use DaveJamesMiller\Breadcrumbs\BreadcrumbsGenerator;
-use DaveJamesMiller\Breadcrumbs\BreadcrumbsManager;
+use Diglactic\Breadcrumbs\Generator as BreadcrumbsGenerator;
+use Diglactic\Breadcrumbs\Manager as BreadcrumbsManager;
 use Terranet\Administrator\Contracts\Module;
 use Terranet\Administrator\Services\Breadcrumbs\EloquentPresenter;
 
@@ -36,9 +36,9 @@ class Breadcrumbs
     /**
      * Render breadcrumbs.
      *
-     * @throws \DaveJamesMiller\Breadcrumbs\Exceptions\InvalidBreadcrumbException
-     * @throws \DaveJamesMiller\Breadcrumbs\Exceptions\UnnamedRouteException
-     * @throws \DaveJamesMiller\Breadcrumbs\Exceptions\ViewNotSetException
+     * @throws \Diglactic\Breadcrumbs\Exceptions\InvalidBreadcrumbException
+     * @throws \Diglactic\Breadcrumbs\Exceptions\UnnamedRouteException
+     * @throws \Diglactic\Breadcrumbs\Exceptions\ViewNotSetException
      *
      * @return string
      */
@@ -83,7 +83,7 @@ class Breadcrumbs
      */
     protected function index()
     {
-        $this->manager->register('index', function (BreadcrumbsGenerator $breadcrumbs) {
+        $this->manager->for('index', function (BreadcrumbsGenerator $breadcrumbs) {
             $breadcrumbs->push($this->module->title(), route('scaffold.index', [
                 'module' => $this->module->url(),
             ]));
@@ -97,7 +97,7 @@ class Breadcrumbs
     {
         $this->index();
 
-        $this->manager->register('edit', function (BreadcrumbsGenerator $breadcrumbs) {
+        $this->manager->for('edit', function (BreadcrumbsGenerator $breadcrumbs) {
             $breadcrumbs->parent('index');
 
             $breadcrumbs->push(trans('administrator::module.action.edit', [
@@ -114,7 +114,7 @@ class Breadcrumbs
     {
         $this->index();
 
-        $this->manager->register('create', function (BreadcrumbsGenerator $breadcrumbs) {
+        $this->manager->for('create', function (BreadcrumbsGenerator $breadcrumbs) {
             $breadcrumbs->parent('index');
             $breadcrumbs->push(trans('administrator::module.action.create', [
                 'resource' => $this->module->singular(),
@@ -129,7 +129,7 @@ class Breadcrumbs
     {
         $this->index();
 
-        $this->manager->register('view', function (BreadcrumbsGenerator $breadcrumbs) {
+        $this->manager->for('view', function (BreadcrumbsGenerator $breadcrumbs) {
             $breadcrumbs->parent('index');
             $breadcrumbs->push(trans('administrator::module.action.view', [
                 'resource' => $this->module->singular(),

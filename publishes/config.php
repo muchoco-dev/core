@@ -35,7 +35,7 @@ return [
     /**
      * Handles breadcrumbs.
      *
-     * @package `davejamesmiller/laravel-breadcrumbs:^5.2`
+     * @package `diglactic/laravel-breadcrumbs:^7.1`
      */
     'breadcrumbs' => false,
 

@@ -2,7 +2,7 @@
 
 namespace Terranet\Administrator;
 
-use DaveJamesMiller\Breadcrumbs\BreadcrumbsManager;
+use Diglactic\Breadcrumbs\Manager as BreadcrumbsManager;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -339,7 +339,7 @@ class Scaffolding implements Module, AutoTranslatable
     public function breadcrumbs(): Breadcrumbs
     {
         if (!class_exists(BreadcrumbsManager::class)) {
-            throw new Exception('Please install `davejamesmiller/laravel-breadcrumbs:^5.2` package.');
+            throw new Exception('Please install `diglactic/laravel-breadcrumbs:^7.1` package.');
         }
 
         $provider = $this->breadcrumbsClassName();

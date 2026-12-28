@@ -2,8 +2,8 @@
 
 namespace Terranet\Administrator\Controllers;
 
-use DaveJamesMiller\Breadcrumbs\BreadcrumbsGenerator;
-use DaveJamesMiller\Breadcrumbs\BreadcrumbsManager;
+use Diglactic\Breadcrumbs\Generator as BreadcrumbsGenerator;
+use Diglactic\Breadcrumbs\Manager as BreadcrumbsManager;
 use Illuminate\Http\Request;
 use Illuminate\Translation\Translator;
 use Symfony\Component\HttpFoundation\Response;
@@ -151,7 +151,7 @@ class MediaController extends AdminController
         // remove storage path from $directory
         $directory = implode('/', \array_slice(explode('/', $directory), 1));
 
-        $this->breadcrumbs->register('index', function (BreadcrumbsGenerator $generator) use ($popup) {
+        $this->breadcrumbs->for('index', function (BreadcrumbsGenerator $generator) use ($popup) {
             $generator->push('Home', route('scaffold.media'.($popup ? '.popup' : '')));
         });
 
@@ -162,7 +162,7 @@ class MediaController extends AdminController
         foreach ($dirs as $index => $dir) {
             $tmpPath = $path;
             $path[] = $dir;
-            $this->breadcrumbs->register($section = implode('.', $path), function (BreadcrumbsGenerator $generator) use (&$parent, $dir, $tmpPath, $dirs) {
+            $this->breadcrumbs->for($section = implode('.', $path), function (BreadcrumbsGenerator $generator) use (&$parent, $dir, $tmpPath, $dirs) {
                 $generator->parent($parent = implode('.', $tmpPath));
                 $generator->push($dir, route('scaffold.media', ['path' => implode('/', \array_slice($dirs, 0, -1))]));
             });
